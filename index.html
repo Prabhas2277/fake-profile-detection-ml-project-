@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Profile Scanner // Project: Neon Grid</title>
+    <!-- Modern Font: Orbitron & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Holographic background effect -->
+    <div class="holo-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <main class="scanner-container">
+        
+        <header class="cyber-header">
+            <h1 class="glitch" data-text="AI THREAT DETECTOR">AI THREAT DETECTOR</h1>
+            <p>Scanning neuro-synthesized and forged identities on the net.</p>
+            <div class="sys-status">SYS.ONLINE <span class="blink-dot"></span></div>
+        </header>
+
+        <section class="scan-grid">
+            
+            <!-- Left panel: Form Input -->
+            <div class="glass-panel input-panel">
+                <h2><i class="fa-solid fa-microchip"></i> SUBJECT DATAPOINTS</h2>
+                
+                <form id="scanForm">
+                    <div class="input-group-row">
+                        <div class="input-grp">
+                            <label>Followers</label>
+                            <input type="number" id="followers" value="500" min="0" required>
+                        </div>
+                        <div class="input-grp">
+                            <label>Following</label>
+                            <input type="number" id="following" value="200" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-grp">
+                            <label>Username Length</label>
+                            <input type="number" id="username_length" value="8" min="1" required>
+                        </div>
+                        <div class="input-grp">
+                            <label>Full Name Length</label>
+                            <input type="number" id="full_name_length" value="10" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-grp">
+                            <label>Username Has Numbers</label>
+                            <select id="username_has_number">
+                                <option value="1">Detected (1)</option>
+                                <option value="0">Clean (0)</option>
+                            </select>
+                        </div>
+                        <div class="input-grp">
+                            <label>Full Name Has Numbers</label>
+                            <select id="full_name_has_number">
+                                <option value="0">Clean (0)</option>
+                                <option value="1">Detected (1)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-grp">
+                            <label>Account Privacy</label>
+                            <select id="is_private">
+                                <option value="0">Public Node</option>
+                                <option value="1">Encrypted (Private)</option>
+                            </select>
+                        </div>
+                        <div class="input-grp">
+                            <label>Business Account</label>
+                            <select id="is_business">
+                                <option value="0">Standard Personal</option>
+                                <option value="1">Corporate Entity</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group-row">
+                        <div class="input-grp">
+                            <label>External URL Linked</label>
+                            <select id="has_url">
+                                <option value="0">None Found</option>
+                                <option value="1">External Vector Detected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Hidden fields required by the model, hardcoded to 0 for now as per app.py default -->
+                    <input type="hidden" id="is_joined_recently" value="0">
+                    <input type="hidden" id="has_channel" value="0">
+                    <input type="hidden" id="has_guides" value="0">
+
+                    <button type="submit" class="cyber-btn">
+                        <span class="btn-text">INITIATE SCAN PROTOCOL</span>
+                        <div class="scanner-laser"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right panel: Analysis Output -->
+            <div class="glass-panel output-panel">
+                <h2><i class="fa-solid fa-radar"></i> ANALYSIS FEED</h2>
+                
+                <div class="analysis-window" id="analysisWindow">
+                    <div class="idle-state" id="idleState">
+                        <div class="radar">
+                            <div class="sweep"></div>
+                        </div>
+                        <p>WAITING FOR DATAPOINTS...</p>
+                    </div>
+
+                    <div class="loading-state hidden" id="loadingState">
+                        <div class="loader">
+                           <div class="circle"></div>
+                           <div class="circle"></div>
+                           <div class="circle"></div>
+                        </div>
+                        <p>DECRYPTING NEURAL PATTERNS...</p>
+                    </div>
+
+                    <div class="result-state hidden" id="resultState">
+                        <div class="score-ring">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="ring-bg" cx="50" cy="50" r="40"></circle>
+                                <circle class="ring-fill" cx="50" cy="50" r="40" id="scoreCircle"></circle>
+                            </svg>
+                            <div class="score-value">
+                                <span id="probabilityScore">0</span>%
+                            </div>
+                        </div>
+                        <h3 id="verdictText">CLASSIFICATION</h3>
+                        <p id="verdictSubtext" class="verdict-subtext"></p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
